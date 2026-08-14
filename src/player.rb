@@ -6,7 +6,7 @@ class Player
   MAX_VELOCITY = 10
   SLOW_DOWN_RATE = 0.99
 
-  attr_reader :image, :type, :x, :y, :speed, :fire_rate
+  attr_reader :image, :type, :x, :y, :speed, :fire_rate, :projectiles
 
   def initialize(image, type, x, y, speed, fire_rate)
     @x_velocity = 0
@@ -92,6 +92,8 @@ class Player
     @projectiles.each do |projectile|
       projectile.move
     end
+
+    remove_offscreen_projectiles
   end
 
   def slow_down
@@ -113,8 +115,39 @@ class Player
       direction = 0
 
       @projectiles.push(Projectile.new(x, y, @sprite.rotate))
-      @projectiles.last(20)
+      @projectiles.shift.remove while @projectiles.size > 20
       @last_projectile_fired_frame = Window.frames
+    end
+  end
+
+  def center_x
+    @sprite.x + (@sprite.width / 2.0)
+  end
+
+  def center_y
+    @sprite.y + (@sprite.height / 2.0)
+  end
+
+  def collision_radius
+    [@sprite.width, @sprite.height].min * 0.35
+  end
+
+  def remove_projectile(projectile)
+    projectile.remove
+    @projectiles.delete(projectile)
+  end
+
+  def remove
+    @projectiles.each(&:remove)
+    @projectiles.clear
+    @sprite.remove
+  end
+
+  private
+
+  def remove_offscreen_projectiles
+    @projectiles.select(&:offscreen?).each do |projectile|
+      remove_projectile(projectile)
     end
   end
 end

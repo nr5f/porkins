@@ -29,6 +29,11 @@ on :key_down do |event|
       Window.clear
       current_screen = GameScreen.new(current_screen.selected_player)
     end
+  when GameScreen
+    if event.key == "space" && current_screen.game_over?
+      Window.clear
+      current_screen = PlayerSelectScreen.new
+    end
   end
 end
 

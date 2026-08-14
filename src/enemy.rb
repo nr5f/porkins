@@ -39,4 +39,28 @@ class Enemy
       @sprite.y = Window.height + @sprite.height
     end
   end
+
+  def center_x
+    @sprite.x + (@sprite.width / 2.0)
+  end
+
+  def center_y
+    @sprite.y + (@sprite.height / 2.0)
+  end
+
+  def collision_radius
+    [@sprite.width, @sprite.height].min * 0.45
+  end
+
+  def collides_with?(object)
+    x_distance = center_x - object.center_x
+    y_distance = center_y - object.center_y
+    collision_distance = collision_radius + object.collision_radius
+
+    (x_distance * x_distance) + (y_distance * y_distance) < collision_distance * collision_distance
+  end
+
+  def remove
+    @sprite.remove
+  end
 end

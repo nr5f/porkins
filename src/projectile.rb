@@ -23,4 +23,25 @@ class Projectile
     @sprite.x += @x_velocity
     @sprite.y += @y_velocity
   end
+
+  def center_x
+    @sprite.x + (@sprite.width / 2.0)
+  end
+
+  def center_y
+    @sprite.y + (@sprite.height / 2.0)
+  end
+
+  def collision_radius
+    [@sprite.width, @sprite.height].min / 2.0
+  end
+
+  def offscreen?
+    @sprite.x > Window.width || @sprite.x + @sprite.width < 0 ||
+      @sprite.y > Window.height || @sprite.y + @sprite.height < 0
+  end
+
+  def remove
+    @sprite.remove
+  end
 end
