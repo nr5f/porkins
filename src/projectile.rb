@@ -4,7 +4,8 @@ class Projectile
   SPEED = 12
 
   def initialize(x, y, rotate)
-    Sound.new(File.join(File.dirname(__FILE__), "..", "assets", "laser.ogg")).play
+    @sound = Audio.new(File.join(File.dirname(__FILE__), "..", "assets", "laser.ogg"))
+    @sound.play
     @sprite = Sprite.new(
       File.join(File.dirname(__FILE__), "..", "assets", "projectile.png"),
       x: x,

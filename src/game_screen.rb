@@ -2,9 +2,11 @@ class GameScreen
   MAX_ENEMIES = 8
 
   def initialize(player)
-    @music = Music.new(File.join(File.dirname(__FILE__), "..", "assets", "tie_fighter_attack.ogg"))
-    @music.volume = 25
-    @music.loop = true
+    @music = Audio.new(
+      File.join(File.dirname(__FILE__), "..", "assets", "tie_fighter_attack.ogg"),
+      loop: true
+    )
+    @music.volume = 0.25
     @music.play
     @stars = Array.new(100).map { Star.new }
     @player = Player.new(player.image, player.type, player.x, player.y, player.speed, player.fire_rate)
