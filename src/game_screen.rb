@@ -8,7 +8,7 @@ class GameScreen
     )
     @music.volume = 0.25
     @music.play
-    @stars = Array.new(100).map { Star.new }
+    @stars = Array.new(100) { Star.new }
     @player = Player.new(player.image, player.type, player.x, player.y, player.speed, player.fire_rate)
     @player.animate_slow
     @enemies = []
@@ -32,7 +32,6 @@ class GameScreen
     @player.move
     @player.slow_down
     handle_collisions
-    @music.resume
   end
 
   def rotate_player(direction)
@@ -71,15 +70,15 @@ class GameScreen
   end
 
   def handle_projectile_collisions
-    @player.projectiles.dup.each do |projectile|
+    @player.remove_projectiles_if do |projectile|
       enemy = @enemies.find { |candidate| candidate.collides_with?(projectile) }
-      next unless enemy
+      next false unless enemy
 
-      @player.remove_projectile(projectile)
       enemy.remove
       @enemies.delete(enemy)
       @score += 100
       @score_text.content = "Score: #{@score}"
+      true
     end
   end
 

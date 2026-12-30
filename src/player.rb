@@ -93,7 +93,7 @@ class Player
       projectile.move
     end
 
-    remove_offscreen_projectiles
+    remove_projectiles_if(&:offscreen?)
   end
 
   def slow_down
@@ -112,7 +112,6 @@ class Player
 
       x = @sprite.x + (@sprite.width * 0.5) + (x_component * @sprite.width)
       y = @sprite.y + (@sprite.height * 0.5) + (y_component * @sprite.height)
-      direction = 0
 
       @projectiles.push(Projectile.new(x, y, @sprite.rotate))
       @projectiles.shift.remove while @projectiles.size > 20
@@ -132,22 +131,18 @@ class Player
     [@sprite.width, @sprite.height].min * 0.35
   end
 
-  def remove_projectile(projectile)
-    projectile.remove
-    @projectiles.delete(projectile)
+  def remove_projectiles_if
+    @projectiles.delete_if do |projectile|
+      next false unless yield projectile
+
+      projectile.remove
+      true
+    end
   end
 
   def remove
     @projectiles.each(&:remove)
     @projectiles.clear
     @sprite.remove
-  end
-
-  private
-
-  def remove_offscreen_projectiles
-    @projectiles.select(&:offscreen?).each do |projectile|
-      remove_projectile(projectile)
-    end
   end
 end

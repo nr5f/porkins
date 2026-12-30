@@ -3,9 +3,20 @@ class Projectile
   HEIGHT = 6 * 3
   SPEED = 12
 
+  # At 60 FPS the fastest ship fires every 16 frames. The laser lasts 1.82 seconds.
+  LASER_TRACKS = 8
+  LASER_PATH = File.expand_path("../assets/laser.ogg", __dir__)
+
+  def self.play_laser
+    @sounds ||= Array.new(LASER_TRACKS)
+    @next_track ||= 0
+    sound = @sounds[@next_track] ||= Audio.new(LASER_PATH)
+    @next_track = (@next_track + 1) % LASER_TRACKS
+    sound.play
+  end
+
   def initialize(x, y, rotate)
-    @sound = Audio.new(File.join(File.dirname(__FILE__), "..", "assets", "laser.ogg"))
-    @sound.play
+    Projectile.play_laser
     @sprite = Sprite.new(
       File.join(File.dirname(__FILE__), "..", "assets", "projectile.png"),
       x: x,
